@@ -373,21 +373,19 @@ def choose_nested_template(
     cookiecutter_dict: OrderedDict[str, Any] = OrderedDict([])
     env = create_env_with_context(context)
     prefix = ""
-    prompts = context['cookiecutter'].pop('__prompts__', {})
+    prompts = context["cookiecutter"].pop("__prompts__", {})
     key = "templates"
-    config = context['cookiecutter'].get(key, {})
+    config = context["cookiecutter"].get(key, {})
     if config:
-        # Pass
         val = prompt_choice_for_template(key, config, no_input)
         template = config[val]["path"]
     else:
-        # Old style
         key = "template"
-        config = context['cookiecutter'].get(key, [])
+        config = context["cookiecutter"].get(key, [])
         val = prompt_choice_for_config(
             cookiecutter_dict, env, key, config, no_input, prompts, prefix
         )
-        template = re.search(r'\((.+)\)', val).group(1)
+        template = re.search(r"\((.+)\)", val).group(0)
 
     template = Path(template) if template else None
     if not (template and not template.is_absolute()):
@@ -396,7 +394,6 @@ def choose_nested_template(
 
     repo_dir = Path(repo_dir).resolve()
     template_path = (repo_dir / template).resolve()
-    # Return path as string
     return f"{template_path}"
 
 
