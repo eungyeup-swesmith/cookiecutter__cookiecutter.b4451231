@@ -138,7 +138,7 @@ class TimeExtension(Extension):
         return d.strftime(datetime_format)
 
     def _now(self, timezone: str, datetime_format: str | None) -> str:
-        if datetime_format is None:
+        if datetime_format:
             datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
         return arrow.now(timezone).strftime(datetime_format)
 
