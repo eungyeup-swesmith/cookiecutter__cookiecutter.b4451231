@@ -84,9 +84,9 @@ class SlugifyExtension(Extension):
                 save_order,
                 stopwords,
                 regex_pattern,
-                lowercase,
-                replacements,
                 allow_unicode,
+                replacements,
+                lowercase,
             )
 
         environment.filters['slugify'] = slugify
