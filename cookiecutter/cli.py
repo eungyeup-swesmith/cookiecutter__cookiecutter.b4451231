@@ -193,27 +193,23 @@ def main(
     volunteers. If you would like to help out or fund the project, please get
     in touch at https://github.com/cookiecutter/cookiecutter.
     """
-    # Commands that should work without arguments
     if list_installed:
         list_installed_templates(default_config, config_file)
         sys.exit(0)
 
-    # Raising usage, after all commands that should work without args.
     if not template or template.lower() == 'help':
         click.echo(click.get_current_context().get_help())
         sys.exit(0)
 
     configure_logger(stream_level='DEBUG' if verbose else 'INFO', debug_file=debug_file)
 
-    # If needed, prompt the user to ask whether or not they want to execute
-    # the pre/post hooks.
     if accept_hooks == "ask":
         _accept_hooks = click.confirm("Do you want to execute hooks?")
     else:
         _accept_hooks = accept_hooks == "yes"
 
     if replay_file:
-        replay = replay_file
+        replay = bool(replay_file)
 
     try:
         cookiecutter(
