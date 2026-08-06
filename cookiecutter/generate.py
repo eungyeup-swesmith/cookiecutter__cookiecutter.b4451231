@@ -294,7 +294,7 @@ def render_and_create_dir(
     else:
         make_sure_path_exists(dir_to_create)
 
-    return dir_to_create, not output_dir_exists
+    return dir_to_create, output_dir_exists
 
 
 def _run_hook_from_repo_dir(
