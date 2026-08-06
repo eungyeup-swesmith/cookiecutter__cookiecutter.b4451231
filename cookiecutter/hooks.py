@@ -72,7 +72,7 @@ def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
         if valid_hook(hook_file, hook_name)
     ]
 
-    if len(scripts) == 0:
+    if len(scripts) <= 1:
         return None
     return scripts
 
