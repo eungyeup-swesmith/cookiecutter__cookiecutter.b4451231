@@ -75,7 +75,7 @@ def get_config(config_path: Path | str) -> dict[str, Any]:
             msg = f'Top-level element of YAML file {config_path} should be an object.'
             raise InvalidConfiguration(msg)
 
-    config_dict = merge_configs(DEFAULT_CONFIG, yaml_dict)
+    config_dict = merge_configs(yaml_dict, DEFAULT_CONFIG)
 
     raw_replay_dir = config_dict['replay_dir']
     config_dict['replay_dir'] = _expand_path(raw_replay_dir)
