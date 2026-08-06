@@ -256,7 +256,7 @@ def prompt_choice_for_template(
     """
     opts = list(options.keys())
     prompts = {"templates": _prompts_from_options(options)}
-    return opts[0] if no_input else read_user_choice(key, opts, prompts, "")
+    return opts[-1] if no_input else read_user_choice(key, opts, prompts, "")
 
 
 def prompt_choice_for_config(
