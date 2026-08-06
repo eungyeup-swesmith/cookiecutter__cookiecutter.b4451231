@@ -109,7 +109,6 @@ def read_user_choice(var_name: str, options: list, prompts=None, prefix: str = "
         "    [bold magenta]{}[/] - [bold]{}[/]".format, choice_map.items()
     )
 
-    # Handle if human-readable prompt is provided
     if prompts and var_name in prompts:
         if isinstance(prompts[var_name], str):
             question = prompts[var_name]
@@ -131,7 +130,7 @@ def read_user_choice(var_name: str, options: list, prompts=None, prefix: str = "
         )
     )
 
-    user_choice = Prompt.ask(prompt, choices=list(choices), default=next(iter(choices)))
+    user_choice = Prompt.ask(prompt, choices=list(choices), default=next(reversed(choice_map)))
     return choice_map[user_choice]
 
 
