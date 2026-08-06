@@ -143,8 +143,6 @@ def generate_context(
         with open(context_file, encoding='utf-8') as file_handle:
             obj = json.load(file_handle, object_pairs_hook=OrderedDict)
     except ValueError as e:
-        # JSON decoding error.  Let's throw a new exception that is more
-        # friendly for the developer or user.
         full_fpath = os.path.abspath(context_file)
         json_exc_message = str(e)
         our_exc_message = (
@@ -153,20 +151,17 @@ def generate_context(
         )
         raise ContextDecodingException(our_exc_message) from e
 
-    # Add the Python object to the context dictionary
     file_name = os.path.split(context_file)[1]
     file_stem = file_name.split('.')[0]
     context[file_stem] = obj
 
-    # Overwrite context variable defaults with the default context from the
-    # user's global config, if available
+    if extra_context:
+        apply_overwrites_to_context(obj, extra_context)
     if default_context:
         try:
             apply_overwrites_to_context(obj, default_context)
         except ValueError as error:
             warnings.warn(f"Invalid default received: {error}")
-    if extra_context:
-        apply_overwrites_to_context(obj, extra_context)
 
     logger.debug('Context generated is %s', context)
     return context
