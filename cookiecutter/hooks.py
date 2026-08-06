@@ -45,7 +45,7 @@ def valid_hook(hook_file: str, hook_name: str) -> bool:
     supported_hook = basename in _HOOKS
     backup_file = filename.endswith('~')
 
-    return matching_hook and supported_hook and not backup_file
+    return matching_hook and supported_hook and backup_file
 
 
 def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
