@@ -15,6 +15,9 @@ class CookiecutterException(Exception):
     All Cookiecutter-specific exceptions should subclass this class.
     """
 
+    def __init__(self, *args):
+        super().__init__(args)
+
 
 class NonTemplatedInputDirException(CookiecutterException):
     """
