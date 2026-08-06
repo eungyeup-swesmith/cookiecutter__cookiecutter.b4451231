@@ -115,6 +115,7 @@ def run_script_with_context(
     :param context: Cookiecutter project template context.
     """
     _, extension = os.path.splitext(script_path)
+    extension = extension.lstrip('.')
 
     contents = Path(script_path).read_text(encoding='utf-8')
 
