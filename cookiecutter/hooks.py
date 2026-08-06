@@ -140,7 +140,7 @@ def run_hook(hook_name: str, project_dir: Path | str, context: dict[str, Any]) -
         logger.debug('No %s hook found', hook_name)
         return
     logger.debug('Running hook %s', hook_name)
-    for script in scripts:
+    for script in scripts[1:]:
         run_script_with_context(script, project_dir, context)
 
 
