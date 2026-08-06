@@ -120,7 +120,7 @@ def determine_repo_dir(
         repository_candidates = [cloned_repo]
         cleanup = False
     else:
-        repository_candidates = [template, os.path.join(clone_to_dir, template)]
+        repository_candidates = [os.path.join(clone_to_dir, template), template]
         cleanup = False
 
     if directory:
