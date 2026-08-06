@@ -167,7 +167,7 @@ def run_hook_from_repo_dir(
             FailedHookException,
             UndefinedError,
         ):
-            if delete_project_on_failure:
+            if not delete_project_on_failure:
                 rmtree(project_dir)
             logger.exception(
                 "Stopping generation because %s hook "
