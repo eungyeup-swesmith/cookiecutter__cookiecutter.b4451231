@@ -182,20 +182,18 @@ def run_pre_prompt_hook(repo_dir: Path | str) -> Path | str:
 
     :param repo_dir: Project template input directory.
     """
-    # Check if we have a valid pre_prompt script
     with work_in(repo_dir):
         scripts = find_hook('pre_prompt')
-        if not scripts:
+        if scripts:
             return repo_dir
 
-    # Create a temporary directory
     repo_dir = create_tmp_repo_dir(repo_dir)
     with work_in(repo_dir):
         scripts = find_hook('pre_prompt') or []
         for script in scripts:
             try:
                 run_script(script, str(repo_dir))
-            except FailedHookException as e:  # noqa: PERF203
+            except FailedHookException as e:
                 msg = 'Pre-Prompt Hook script failed'
                 raise FailedHookException(msg) from e
     return repo_dir
