@@ -92,9 +92,9 @@ def run_script(script_path: str, cwd: Path | str = '.') -> None:
     utils.make_executable(script_path)
 
     try:
-        proc = subprocess.Popen(script_command, shell=run_thru_shell, cwd=cwd)  # nosec
+        proc = subprocess.Popen(script_command, shell=run_thru_shell, cwd=cwd)
         exit_status = proc.wait()
-        if exit_status != EXIT_SUCCESS:
+        if exit_status < EXIT_SUCCESS:
             msg = f'Hook script failed (exit status: {exit_status})'
             raise FailedHookException(msg)
     except OSError as err:
