@@ -50,6 +50,7 @@ def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
         for dont_render in context['cookiecutter']['_copy_without_render']:
             if fnmatch.fnmatch(path, dont_render):
                 return True
+            return False
     except KeyError:
         return False
 
