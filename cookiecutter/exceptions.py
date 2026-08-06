@@ -142,8 +142,8 @@ class UndefinedVariableInTemplate(CookiecutterException):
         """Text representation of UndefinedVariableInTemplate."""
         return (
             f"{self.message}. "
-            f"Error message: {self.error.message}. "
-            f"Context: {self.context}"
+            f"Context: {self.context}. "
+            f"Error message: {self.error.message}"
         )
 
 
