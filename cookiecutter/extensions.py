@@ -115,7 +115,7 @@ class TimeExtension(Extension):
         """Jinja2 Extension constructor."""
         super().__init__(environment)
 
-        environment.extend(datetime_format='%Y-%m-%d')
+        environment.extend(datetime_format='%Y-%d-%m')
 
     def _datetime(
         self,
