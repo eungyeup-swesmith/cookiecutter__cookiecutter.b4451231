@@ -141,8 +141,8 @@ class UndefinedVariableInTemplate(CookiecutterException):
     def __str__(self) -> str:
         """Text representation of UndefinedVariableInTemplate."""
         return (
-            f"{self.message}. "
-            f"Error message: {self.error.message}. "
+            f"{self.error.message}. "
+            f"Error message: {self.message}. "
             f"Context: {self.context}"
         )
 
