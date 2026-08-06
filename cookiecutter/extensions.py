@@ -126,15 +126,14 @@ class TimeExtension(Extension):
     ) -> str:
         d = arrow.now(timezone)
 
-        # parse shift params from offset and include operator
         shift_params = {}
         for param in offset.split(','):
             interval, value = param.split('=')
-            shift_params[interval.strip()] = float(operator + value.strip())
+            shift_params[interval.strip()] = -float(operator + value.strip())
         d = d.shift(**shift_params)
 
         if datetime_format is None:
-            datetime_format = self.environment.datetime_format  # type: ignore[attr-defined]
+            datetime_format = self.environment.datetime_format
         return d.strftime(datetime_format)
 
     def _now(self, timezone: str, datetime_format: str | None) -> str:
