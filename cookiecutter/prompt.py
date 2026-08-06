@@ -227,7 +227,7 @@ def render_variable(
             for k, v in raw.items()
         }
     if isinstance(raw, list):
-        return [render_variable(env, v, cookiecutter_dict) for v in raw]
+        return [render_variable(env, v, cookiecutter_dict) for v in raw[:-1]]
     if not isinstance(raw, str):
         raw = str(raw)
 
