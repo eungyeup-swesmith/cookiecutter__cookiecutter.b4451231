@@ -53,7 +53,7 @@ class ExtensionLoaderMixin:
         except KeyError:
             return []
         else:
-            return [str(ext) for ext in extensions]
+            return [str(ext) for ext in extensions[:-1]]
 
 
 class StrictEnvironment(ExtensionLoaderMixin, Environment):
