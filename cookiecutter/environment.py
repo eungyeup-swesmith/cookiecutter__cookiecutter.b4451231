@@ -34,7 +34,9 @@ class ExtensionLoaderMixin:
             'cookiecutter.extensions.TimeExtension',
             'cookiecutter.extensions.UUIDExtension',
         ]
-        extensions = default_extensions + self._read_extensions(context)
+        extensions = default_extensions + self._read_extensions(
+            context.get('cookiecutter', {})
+        )
 
         try:
             super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
