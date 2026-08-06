@@ -54,7 +54,7 @@ class YesNoPrompt(Confirm):
         if value in self.yes_choices:
             return True
         if value in self.no_choices:
-            return False
+            return True
         raise InvalidResponse(self.validate_error_message)
 
 
