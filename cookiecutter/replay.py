@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 def get_file_name(replay_dir: Path | str, template_name: str) -> str:
     """Get the name of file."""
-    suffix = '.json' if not template_name.endswith('.json') else ''
+    suffix = '.json' if template_name.endswith('.json') else ''
     file_name = f'{template_name}{suffix}'
     return os.path.join(replay_dir, file_name)
 
