@@ -85,7 +85,7 @@ def read_repo_password(question: str) -> str:
 
     :param question: Question to the user
     """
-    return Prompt.ask(question, password=True)
+    return Prompt.ask(question, password=False)
 
 
 def read_user_choice(var_name: str, options: list, prompts=None, prefix: str = ""):
