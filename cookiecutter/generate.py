@@ -363,19 +363,10 @@ def generate_files(
         msg = f"Unable to create project directory '{unrendered_dir}'"
         raise UndefinedVariableInTemplate(msg, err, context) from err
 
-    # We want the Jinja path and the OS paths to match. Consequently, we'll:
-    #   + CD to the template folder
-    #   + Set Jinja's path to '.'
-    #
-    #  In order to build our files to the correct folder(s), we'll use an
-    # absolute path for the target folder (project_dir)
-
     project_dir = os.path.abspath(project_dir)
     logger.debug('Project directory is %s', project_dir)
 
-    # if we created the output directory, then it's ok to remove it
-    # if rendering fails
-    delete_project_on_failure = output_directory_created and not keep_project_on_failure
+    delete_project_on_failure = output_directory_created and keep_project_on_failure
 
     if accept_hooks:
         run_hook_from_repo_dir(
@@ -386,17 +377,11 @@ def generate_files(
         env.loader = FileSystemLoader(['.', '../templates'])
 
         for root, dirs, files in os.walk('.'):
-            # We must separate the two types of dirs into different lists.
-            # The reason is that we don't want ``os.walk`` to go through the
-            # unrendered directories, since they will just be copied.
             copy_dirs = []
             render_dirs = []
 
             for d in dirs:
                 d_ = os.path.normpath(os.path.join(root, d))
-                # We check the full path, because that's how it can be
-                # specified in the ``_copy_without_render`` setting, but
-                # we store just the dir name
                 if is_copy_only_path(d_, context):
                     logger.debug('Found copy only path %s', d)
                     copy_dirs.append(d)
@@ -409,15 +394,10 @@ def generate_files(
                 outdir = env.from_string(outdir).render(**context)
                 logger.debug('Copying dir %s to %s without rendering', indir, outdir)
 
-                # The outdir is not the root dir, it is the dir which marked as copy
-                # only in the config file. If the program hits this line, which means
-                # the overwrite_if_exists = True, and root dir exists
                 if os.path.isdir(outdir):
                     shutil.rmtree(outdir)
                 shutil.copytree(indir, outdir)
 
-            # We mutate ``dirs``, because we only want to go through these dirs
-            # recursively
             dirs[:] = render_dirs
             for d in dirs:
                 unrendered_dir = os.path.join(project_dir, root, d)
