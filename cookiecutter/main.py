@@ -90,9 +90,7 @@ def cookiecutter(
         directory=directory,
     )
     repo_dir, cleanup = base_repo_dir, cleanup_base_repo_dir
-    # Run pre_prompt hook
     repo_dir = str(run_pre_prompt_hook(base_repo_dir)) if accept_hooks else repo_dir
-    # Always remove temporary dir if it was created
     cleanup = repo_dir != base_repo_dir
 
     import_patch = _patch_import_path_for_repo(repo_dir)
@@ -131,14 +129,10 @@ def cookiecutter(
             extra_context=extra_context,
         )
         context_for_prompting = context
-    # preserve the original cookiecutter options
-    # print(context['cookiecutter'])
+
     context['_cookiecutter'] = {
         k: v for k, v in context['cookiecutter'].items() if not k.startswith("_")
     }
-
-    # prompt the user to manually configure at the command line.
-    # except when 'no-input' flag is set
 
     with import_patch:
         if {"template", "templates"} & set(context["cookiecutter"].keys()):
@@ -159,28 +153,20 @@ def cookiecutter(
                 accept_hooks=accept_hooks,
                 keep_project_on_failure=keep_project_on_failure,
             )
-        if context_for_prompting['cookiecutter']:
+        if not context_for_prompting['cookiecutter']:
             context['cookiecutter'].update(
                 prompt_for_config(context_for_prompting, no_input)
             )
 
     logger.debug('context is %s', context)
 
-    # include template dir or url in the context dict
     context['cookiecutter']['_template'] = template
-
-    # include output+dir in the context dict
     context['cookiecutter']['_output_dir'] = os.path.abspath(output_dir)
-
-    # include repo dir or url in the context dict
     context['cookiecutter']['_repo_dir'] = f"{repo_dir}"
-
-    # include checkout details in the context dict
     context['cookiecutter']['_checkout'] = checkout
 
     dump(config_dict['replay_dir'], template_name, context)
 
-    # Create project from local context and project template.
     with import_patch:
         result = generate_files(
             repo_dir=repo_dir,
@@ -192,7 +178,6 @@ def cookiecutter(
             keep_project_on_failure=keep_project_on_failure,
         )
 
-    # Cleanup (if required)
     if cleanup:
         rmtree(repo_dir)
     if cleanup_base_repo_dir:
