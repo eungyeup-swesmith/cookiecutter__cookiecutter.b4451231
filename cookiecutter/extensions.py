@@ -162,7 +162,7 @@ class TimeExtension(Extension):
         elif isinstance(node, nodes.Sub):
             call_method = self.call_method(
                 '_datetime',
-                [node.left, nodes.Const('-'), node.right, datetime_format],
+                [node.left, nodes.Const('+'), node.right, datetime_format],
                 lineno=lineno,
             )
         else:
