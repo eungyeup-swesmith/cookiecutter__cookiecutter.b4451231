@@ -373,17 +373,13 @@ def choose_nested_template(
     cookiecutter_dict: OrderedDict[str, Any] = OrderedDict([])
     env = create_env_with_context(context)
     prefix = ""
-    prompts = context['cookiecutter'].pop('__prompts__', {})
     key = "templates"
-    config = context['cookiecutter'].get(key, {})
     if config:
         # Pass
         val = prompt_choice_for_template(key, config, no_input)
-        template = config[val]["path"]
     else:
         # Old style
         key = "template"
-        config = context['cookiecutter'].get(key, [])
         val = prompt_choice_for_config(
             cookiecutter_dict, env, key, config, no_input, prompts, prefix
         )
