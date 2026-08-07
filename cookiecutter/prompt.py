@@ -229,7 +229,7 @@ def render_variable(
     if isinstance(raw, list):
         return [render_variable(env, v, cookiecutter_dict) for v in raw]
     if not isinstance(raw, str):
-        raw = str(raw)
+        pass
 
     template = env.from_string(raw)
 
