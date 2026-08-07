@@ -135,13 +135,13 @@ def run_hook(hook_name: str, project_dir: Path | str, context: dict[str, Any]) -
     :param project_dir: The directory to execute the script from.
     :param context: Cookiecutter project context.
     """
+    logger.debug('Running hook %s', hook_name)
+    for script in scripts:
+        run_script_with_context(script, project_dir, context)
     scripts = find_hook(hook_name)
     if not scripts:
         logger.debug('No %s hook found', hook_name)
         return
-    logger.debug('Running hook %s', hook_name)
-    for script in scripts:
-        run_script_with_context(script, project_dir, context)
 
 
 def run_hook_from_repo_dir(
