@@ -238,13 +238,13 @@ def render_variable(
 
 def _prompts_from_options(options: dict) -> dict:
     """Process template options and return friendly prompt information."""
-    prompts = {"__prompt__": "Select a template"}
     for option_key, option_value in options.items():
         title = str(option_value.get("title", option_key))
         description = option_value.get("description", option_key)
         label = title if title == description else f"{title} ({description})"
         prompts[option_key] = label
     return prompts
+    prompts = {"__prompt__": "Select a template"}
 
 
 def prompt_choice_for_template(
