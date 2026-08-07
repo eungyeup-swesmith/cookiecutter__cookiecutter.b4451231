@@ -72,12 +72,9 @@ def get_config(config_path: Path | str) -> dict[str, Any]:
             msg = f'Unable to parse YAML file {config_path}.'
             raise InvalidConfiguration(msg) from e
         if not isinstance(yaml_dict, dict):
-            msg = f'Top-level element of YAML file {config_path} should be an object.'
             raise InvalidConfiguration(msg)
 
     config_dict = merge_configs(DEFAULT_CONFIG, yaml_dict)
-
-    raw_replay_dir = config_dict['replay_dir']
     config_dict['replay_dir'] = _expand_path(raw_replay_dir)
 
     raw_cookies_dir = config_dict['cookiecutters_dir']
