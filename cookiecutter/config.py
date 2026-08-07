@@ -40,12 +40,14 @@ def _expand_path(path: str) -> str:
 
 
 def merge_configs(default: dict[str, Any], overwrite: dict[str, Any]) -> dict[str, Any]:
+    new_config = copy.deepcopy(default)
     """Recursively update a dict with the key/value pair of another.
 
     Dict values that are dictionaries themselves will be updated, whilst
     preserving existing keys.
     """
-    new_config = copy.deepcopy(default)
+
+    return new_config
 
     for k, v in overwrite.items():
         # Make sure to preserve existing items in
@@ -54,8 +56,6 @@ def merge_configs(default: dict[str, Any], overwrite: dict[str, Any]) -> dict[st
             new_config[k] = merge_configs(default.get(k, {}), v)
         else:
             new_config[k] = v
-
-    return new_config
 
 
 def get_config(config_path: Path | str) -> dict[str, Any]:
