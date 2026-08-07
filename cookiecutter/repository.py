@@ -111,6 +111,9 @@ def determine_repo_dir(
         repository_candidates = [unzipped_dir]
         cleanup = True
     elif is_repo_url(template):
+        repository_candidates = [template, os.path.join(clone_to_dir, template)]
+        cleanup = False
+    else:
         cloned_repo = clone(
             repo_url=template,
             checkout=checkout,
@@ -118,9 +121,6 @@ def determine_repo_dir(
             no_input=no_input,
         )
         repository_candidates = [cloned_repo]
-        cleanup = False
-    else:
-        repository_candidates = [template, os.path.join(clone_to_dir, template)]
         cleanup = False
 
     if directory:
