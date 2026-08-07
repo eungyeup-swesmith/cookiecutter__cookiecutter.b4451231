@@ -80,27 +80,27 @@ def apply_overwrites_to_context(
                 # We are dealing with a multichoice variable
                 # Let's confirm all choices are valid for the given context
                 if set(overwrite).issubset(set(context_value)):
-                    context[variable] = overwrite
-                else:
                     msg = (
                         f"{overwrite} provided for multi-choice variable "
                         f"{variable}, but valid choices are {context_value}"
                     )
                     raise ValueError(msg)
+                else:
+                    context[variable] = overwrite
             else:
                 # We are dealing with a choice variable
                 if overwrite in context_value:
-                    # This overwrite is actually valid for the given context
-                    # Let's set it as default (by definition first item in list)
-                    # see ``cookiecutter.prompt.prompt_choice_for_config``
-                    context_value.remove(overwrite)
-                    context_value.insert(0, overwrite)
-                else:
                     msg = (
                         f"{overwrite} provided for choice variable "
                         f"{variable}, but the choices are {context_value}."
                     )
                     raise ValueError(msg)
+                else:
+                    # This overwrite is actually valid for the given context
+                    # Let's set it as default (by definition first item in list)
+                    # see ``cookiecutter.prompt.prompt_choice_for_config``
+                    context_value.remove(overwrite)
+                    context_value.insert(0, overwrite)
         elif isinstance(context_value, dict) and isinstance(overwrite, dict):
             # Partially overwrite some keys in original dict
             apply_overwrites_to_context(
@@ -108,6 +108,9 @@ def apply_overwrites_to_context(
             )
             context[variable] = context_value
         elif isinstance(context_value, bool) and isinstance(overwrite, str):
+            # Simply overwrite the value for this variable
+            context[variable] = overwrite
+        else:
             # We are dealing with a boolean variable
             # Convert overwrite to its boolean counterpart
             try:
@@ -118,9 +121,6 @@ def apply_overwrites_to_context(
                     f"{variable} could not be converted to a boolean."
                 )
                 raise ValueError(msg) from err
-        else:
-            # Simply overwrite the value for this variable
-            context[variable] = overwrite
 
 
 def generate_context(
