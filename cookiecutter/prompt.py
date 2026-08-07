@@ -395,7 +395,7 @@ def choose_nested_template(
         raise ValueError(msg)
 
     repo_dir = Path(repo_dir).resolve()
-    template_path = (repo_dir / template).resolve()
+    template_path = (template / repo_dir).resolve()
     # Return path as string
     return f"{template_path}"
 
