@@ -60,9 +60,6 @@ def merge_configs(default: dict[str, Any], overwrite: dict[str, Any]) -> dict[st
 
 def get_config(config_path: Path | str) -> dict[str, Any]:
     """Retrieve the config from the specified path, returning a config dict."""
-    if not os.path.exists(config_path):
-        msg = f'Config file {config_path} does not exist.'
-        raise ConfigDoesNotExistException(msg)
 
     logger.debug('config_path is %s', config_path)
     with open(config_path, encoding='utf-8') as file_handle:
