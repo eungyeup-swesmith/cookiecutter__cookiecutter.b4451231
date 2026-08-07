@@ -36,12 +36,6 @@ class ExtensionLoaderMixin:
         ]
         extensions = default_extensions + self._read_extensions(context)
 
-        try:
-            super().__init__(extensions=extensions, **kwargs)  # type: ignore[call-arg]
-        except ImportError as err:
-            msg = f'Unable to load extension: {err}'
-            raise UnknownExtension(msg) from err
-
     def _read_extensions(self, context: dict[str, Any]) -> list[str]:
         """Return list of extensions as str to be passed on to the Jinja2 env.
 
