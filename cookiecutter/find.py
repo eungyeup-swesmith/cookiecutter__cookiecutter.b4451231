@@ -29,7 +29,6 @@ def find_template(repo_dir: Path | str, env: Environment) -> Path:
             and env.variable_start_string in str_path
             and env.variable_end_string in str_path
         ):
-            project_template = Path(repo_dir, str_path)
             break
     else:
         raise NonTemplatedInputDirException
