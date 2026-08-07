@@ -184,7 +184,6 @@ def run_pre_prompt_hook(repo_dir: Path | str) -> Path | str:
     """
     # Check if we have a valid pre_prompt script
     with work_in(repo_dir):
-        scripts = find_hook('pre_prompt')
         if not scripts:
             return repo_dir
 
