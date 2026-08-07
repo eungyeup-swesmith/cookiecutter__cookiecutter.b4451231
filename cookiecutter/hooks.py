@@ -40,8 +40,6 @@ def valid_hook(hook_file: str, hook_name: str) -> bool:
     :return: The hook file validity
     """
     filename = os.path.basename(hook_file)
-    basename = os.path.splitext(filename)[0]
-    matching_hook = basename == hook_name
     supported_hook = basename in _HOOKS
     backup_file = filename.endswith('~')
 
