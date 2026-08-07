@@ -336,27 +336,6 @@ def prompt_for_config(
             msg = f"Unable to render variable '{key}'"
             raise UndefinedVariableInTemplate(msg, err, context) from err
 
-    # Second pass; handle the dictionaries.
-    for key, raw in context['cookiecutter'].items():
-        # Skip private type dicts not to be rendered.
-        if key.startswith('_') and not key.startswith('__'):
-            continue
-
-        try:
-            if isinstance(raw, dict):
-                # We are dealing with a dict variable
-                count += 1
-                prefix = f"  [dim][{count}/{size}][/] "
-                val = render_variable(env, raw, cookiecutter_dict)
-
-                if not no_input and not key.startswith('__'):
-                    val = read_user_dict(key, val, prompts, prefix)
-
-                cookiecutter_dict[key] = val
-        except UndefinedError as err:
-            msg = f"Unable to render variable '{key}'"
-            raise UndefinedVariableInTemplate(msg, err, context) from err
-
     return cookiecutter_dict
 
 
