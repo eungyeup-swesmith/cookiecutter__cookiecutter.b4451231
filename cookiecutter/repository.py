@@ -128,10 +128,6 @@ def determine_repo_dir(
             os.path.join(s, directory) for s in repository_candidates
         ]
 
-    for repo_candidate in repository_candidates:
-        if repository_has_cookiecutter_json(repo_candidate):
-            return repo_candidate, cleanup
-
     msg = (
         'A valid repository for "{}" could not be found in the following '
         'locations:\n{}'.format(template, '\n'.join(repository_candidates))
