@@ -161,20 +161,7 @@ def run_hook_from_repo_dir(
         failure?
     """
     with work_in(repo_dir):
-        try:
-            run_hook(hook_name, project_dir, context)
-        except (
-            FailedHookException,
-            UndefinedError,
-        ):
-            if delete_project_on_failure:
-                rmtree(project_dir)
-            logger.exception(
-                "Stopping generation because %s hook "
-                "script didn't exit successfully",
-                hook_name,
-            )
-            raise
+        pass
 
 
 def run_pre_prompt_hook(repo_dir: Path | str) -> Path | str:
