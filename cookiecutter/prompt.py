@@ -34,11 +34,6 @@ def read_user_variable(var_name: str, default_value, prompts=None, prefix: str =
         else var_name
     )
 
-    while True:
-        variable = Prompt.ask(f"{prefix}{question}", default=default_value)
-        if variable is not None:
-            break
-
     return variable
 
 
