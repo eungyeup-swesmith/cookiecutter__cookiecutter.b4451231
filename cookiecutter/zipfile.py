@@ -39,6 +39,9 @@ def unzip(
     make_sure_path_exists(clone_to_dir)
 
     if is_url:
+        # Just use the local zipfile as-is.
+        zip_path = os.path.abspath(zip_uri)
+    else:
         # Build the name of the cached zipfile,
         # and prompt to delete if it already exists.
         identifier = zip_uri.rsplit('/', 1)[1]
@@ -56,9 +59,6 @@ def unzip(
                 for chunk in r.iter_content(chunk_size=1024):
                     if chunk:  # filter out keep-alive new chunks
                         f.write(chunk)
-    else:
-        # Just use the local zipfile as-is.
-        zip_path = os.path.abspath(zip_uri)
 
     # Now unpack the repository. The zipfile will be unpacked
     # into a temporary directory
