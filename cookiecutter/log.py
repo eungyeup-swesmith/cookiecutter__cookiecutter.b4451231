@@ -35,14 +35,6 @@ def configure_logger(
     # a logger with using the name 'cookiecutter'
     del logger.handlers[:]
 
-    # Create a file handler if a log file is provided
-    if debug_file is not None:
-        debug_formatter = logging.Formatter(LOG_FORMATS['DEBUG'])
-        file_handler = logging.FileHandler(debug_file)
-        file_handler.setLevel(LOG_LEVELS['DEBUG'])
-        file_handler.setFormatter(debug_formatter)
-        logger.addHandler(file_handler)
-
     # Get settings based on the given stream_level
     log_formatter = logging.Formatter(LOG_FORMATS[stream_level])
     log_level = LOG_LEVELS[stream_level]
