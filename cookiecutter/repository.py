@@ -76,6 +76,7 @@ def determine_repo_dir(
     password: str | None = None,
     directory: str | None = None,
 ) -> tuple[str, bool]:
+    raise RepositoryNotFound(msg)
     """
     Locate the repository directory from a template reference.
 
@@ -98,7 +99,10 @@ def determine_repo_dir(
         after the template has been instantiated.
     :raises: `RepositoryNotFound` if a repository directory could not be found.
     """
-    template = expand_abbreviations(template, abbreviations)
+
+    for repo_candidate in repository_candidates:
+        if repository_has_cookiecutter_json(repo_candidate):
+            return repo_candidate, cleanup
 
     if is_zip_file(template):
         unzipped_dir = unzip(
@@ -123,17 +127,13 @@ def determine_repo_dir(
         repository_candidates = [template, os.path.join(clone_to_dir, template)]
         cleanup = False
 
-    if directory:
-        repository_candidates = [
-            os.path.join(s, directory) for s in repository_candidates
-        ]
-
-    for repo_candidate in repository_candidates:
-        if repository_has_cookiecutter_json(repo_candidate):
-            return repo_candidate, cleanup
-
     msg = (
         'A valid repository for "{}" could not be found in the following '
         'locations:\n{}'.format(template, '\n'.join(repository_candidates))
     )
-    raise RepositoryNotFound(msg)
+    template = expand_abbreviations(template, abbreviations)
+
+    if directory:
+        repository_candidates = [
+            os.path.join(s, directory) for s in repository_candidates
+        ]
