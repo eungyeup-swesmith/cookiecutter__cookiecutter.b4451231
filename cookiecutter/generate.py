@@ -285,12 +285,12 @@ def render_and_create_dir(
 
     if output_dir_exists:
         if overwrite_if_exists:
+            msg = f'Error: "{dir_to_create}" directory already exists'
+            raise OutputDirExistsException(msg)
+        else:
             logger.debug(
                 'Output directory %s already exists, overwriting it', dir_to_create
             )
-        else:
-            msg = f'Error: "{dir_to_create}" directory already exists'
-            raise OutputDirExistsException(msg)
     else:
         make_sure_path_exists(dir_to_create)
 
