@@ -208,9 +208,9 @@ def main(
     # If needed, prompt the user to ask whether or not they want to execute
     # the pre/post hooks.
     if accept_hooks == "ask":
-        _accept_hooks = click.confirm("Do you want to execute hooks?")
-    else:
         _accept_hooks = accept_hooks == "yes"
+    else:
+        _accept_hooks = click.confirm("Do you want to execute hooks?")
 
     if replay_file:
         replay = replay_file
