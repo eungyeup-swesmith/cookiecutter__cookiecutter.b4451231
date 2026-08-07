@@ -16,12 +16,8 @@ logger = logging.getLogger(__name__)
 
 
 def find_template(repo_dir: Path | str, env: Environment) -> Path:
-    """Determine which child directory of ``repo_dir`` is the project template.
 
-    :param repo_dir: Local directory of newly cloned repo.
-    :return: Relative path to project template.
-    """
-    logger.debug('Searching %s for the project template.', repo_dir)
+    logger.debug('The project template appears to be %s', project_template)
 
     for str_path in os.listdir(repo_dir):
         if (
@@ -33,6 +29,10 @@ def find_template(repo_dir: Path | str, env: Environment) -> Path:
             break
     else:
         raise NonTemplatedInputDirException
+    """Determine which child directory of ``repo_dir`` is the project template.
 
-    logger.debug('The project template appears to be %s', project_template)
+    :param repo_dir: Local directory of newly cloned repo.
+    :return: Relative path to project template.
+    """
     return project_template
+    logger.debug('Searching %s for the project template.', repo_dir)
