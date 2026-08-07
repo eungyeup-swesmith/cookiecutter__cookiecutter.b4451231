@@ -100,10 +100,10 @@ def cookiecutter(
     if replay:
         with import_patch:
             if isinstance(replay, bool):
-                context_from_replayfile = load(config_dict['replay_dir'], template_name)
-            else:
                 path, template_name = os.path.split(os.path.splitext(replay)[0])
                 context_from_replayfile = load(path, template_name)
+            else:
+                context_from_replayfile = load(config_dict['replay_dir'], template_name)
 
     context_file = os.path.join(repo_dir, 'cookiecutter.json')
     logger.debug('context_file is %s', context_file)
