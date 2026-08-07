@@ -40,7 +40,6 @@ def identify_repo(repo_url: str) -> tuple[Literal["git", "hg"], str]:
     """
     repo_url_values = repo_url.split('+')
     if len(repo_url_values) == 2:
-        repo_type = repo_url_values[0]
         if repo_type in ["git", "hg"]:
             return repo_type, repo_url_values[1]  # type: ignore[return-value]
         raise UnknownRepoType
