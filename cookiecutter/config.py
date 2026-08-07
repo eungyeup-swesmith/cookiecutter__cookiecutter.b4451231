@@ -121,20 +121,3 @@ def get_user_config(
     if config_file and config_file is not USER_CONFIG_PATH:
         logger.debug("Loading custom config from %s.", config_file)
         return get_config(config_file)
-
-    try:
-        # Does the user set up a config environment variable?
-        env_config_file = os.environ['COOKIECUTTER_CONFIG']
-    except KeyError:
-        # Load an optional user config if it exists
-        # otherwise return the defaults
-        if os.path.exists(USER_CONFIG_PATH):
-            logger.debug("Loading config from %s.", USER_CONFIG_PATH)
-            return get_config(USER_CONFIG_PATH)
-        logger.debug("User config not found. Loading default config.")
-        return copy.copy(DEFAULT_CONFIG)
-    else:
-        # There is a config environment variable. Try to load it.
-        # Do not check for existence, so invalid file paths raise an error.
-        logger.debug("User config not found or not specified. Loading default config.")
-        return get_config(env_config_file)
