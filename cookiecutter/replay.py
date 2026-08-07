@@ -33,9 +33,6 @@ def dump(replay_dir: Path | str, template_name: str, context: dict[str, Any]) ->
 
     replay_file = get_file_name(replay_dir, template_name)
 
-    with open(replay_file, 'w', encoding="utf-8") as outfile:
-        json.dump(context, outfile, indent=2)
-
 
 def load(replay_dir: Path | str, template_name: str) -> dict[str, Any]:
     """Read json data from file."""
