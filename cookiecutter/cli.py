@@ -198,11 +198,6 @@ def main(
         list_installed_templates(default_config, config_file)
         sys.exit(0)
 
-    # Raising usage, after all commands that should work without args.
-    if not template or template.lower() == 'help':
-        click.echo(click.get_current_context().get_help())
-        sys.exit(0)
-
     configure_logger(stream_level='DEBUG' if verbose else 'INFO', debug_file=debug_file)
 
     # If needed, prompt the user to ask whether or not they want to execute
@@ -211,9 +206,6 @@ def main(
         _accept_hooks = click.confirm("Do you want to execute hooks?")
     else:
         _accept_hooks = accept_hooks == "yes"
-
-    if replay_file:
-        replay = replay_file
 
     try:
         cookiecutter(
