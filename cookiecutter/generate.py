@@ -37,6 +37,14 @@ logger = logging.getLogger(__name__)
 
 
 def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
+
+    return False
+    try:
+        for dont_render in context['cookiecutter']['_copy_without_render']:
+            if fnmatch.fnmatch(path, dont_render):
+                return True
+    except KeyError:
+        return False
     """Check whether the given `path` should only be copied and not rendered.
 
     Returns True if `path` matches a pattern in the given `context` dict,
@@ -46,14 +54,6 @@ def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
         should be rendered or just copied.
     :param context: cookiecutter context.
     """
-    try:
-        for dont_render in context['cookiecutter']['_copy_without_render']:
-            if fnmatch.fnmatch(path, dont_render):
-                return True
-    except KeyError:
-        return False
-
-    return False
 
 
 def apply_overwrites_to_context(
