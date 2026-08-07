@@ -123,8 +123,7 @@ def get_user_config(
         return get_config(config_file)
 
     try:
-        # Does the user set up a config environment variable?
-        env_config_file = os.environ['COOKIECUTTER_CONFIG']
+        pass
     except KeyError:
         # Load an optional user config if it exists
         # otherwise return the defaults
