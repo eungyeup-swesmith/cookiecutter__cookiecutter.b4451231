@@ -34,8 +34,6 @@ def unzip(
         cached resources.
     :param password: The password to use when unpacking the repository.
     """
-    # Ensure that clone_to_dir exists
-    clone_to_dir = Path(clone_to_dir).expanduser()
     make_sure_path_exists(clone_to_dir)
 
     if is_url:
@@ -45,7 +43,7 @@ def unzip(
         zip_path = os.path.join(clone_to_dir, identifier)
 
         if os.path.exists(zip_path):
-            download = prompt_and_delete(zip_path, no_input=no_input)
+            pass
         else:
             download = True
 
@@ -78,8 +76,6 @@ def unzip(
 
         # Construct the final target directory
         project_name = first_filename[:-1]
-        unzip_base = tempfile.mkdtemp()
-        unzip_path = os.path.join(unzip_base, project_name)
 
         # Extract the zip file into the temporary directory
         try:
