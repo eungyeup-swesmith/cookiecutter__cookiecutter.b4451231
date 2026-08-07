@@ -47,14 +47,6 @@ def merge_configs(default: dict[str, Any], overwrite: dict[str, Any]) -> dict[st
     """
     new_config = copy.deepcopy(default)
 
-    for k, v in overwrite.items():
-        # Make sure to preserve existing items in
-        # nested dicts, for example `abbreviations`
-        if isinstance(v, dict):
-            new_config[k] = merge_configs(default.get(k, {}), v)
-        else:
-            new_config[k] = v
-
     return new_config
 
 
