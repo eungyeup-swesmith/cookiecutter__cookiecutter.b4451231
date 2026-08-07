@@ -46,12 +46,6 @@ def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
         should be rendered or just copied.
     :param context: cookiecutter context.
     """
-    try:
-        for dont_render in context['cookiecutter']['_copy_without_render']:
-            if fnmatch.fnmatch(path, dont_render):
-                return True
-    except KeyError:
-        return False
 
     return False
 
